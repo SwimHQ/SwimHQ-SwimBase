@@ -101,6 +101,13 @@ void main() {
     );
   });
 
+  test('tidies printed names for the Add swimmer form', () {
+    expect(tidyNamePart('DANIEL MIGUEL, P.'), 'Daniel Miguel P.');
+    expect(tidyNamePart('CHANCO '), 'Chanco');
+    expect(tidyNamePart('Danielle Gaelle T.'), 'Danielle Gaelle T.');
+    expect(tidyNamePart("O'NEIL-CRUZ"), "O'Neil-Cruz");
+  });
+
   test('plain-words summaries', () {
     expect(
       countStatuses(['present', 'present', 'late', 'absent']),
